@@ -1,0 +1,128 @@
+{
+  "id": "facturesManquantes",
+  "name": "3. Factures manquantes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "facturesManquantes-0",
+      "name": "Le 5 du mois à 8 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 5 * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "facturesManquantes-1",
+      "name": "À la demande",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "manquantes",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {},
+        "responseData": "allEntries"
+      },
+      "webhookId": "get-manquantes",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cleEntree",
+          "name": "Clé des webhooks"
+        }
+      }
+    },
+    {
+      "id": "facturesManquantes-2",
+      "name": "Mois à contrôler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Sans mois demandé, on contrôle le mois précédent.\nconst demande = $input.first().json.query?.mois;\nif (demande !== undefined && !/^\\d{4}-(0[1-9]|1[0-2])$/.test(demande)) throw new Error('mois attendu au format AAAA-MM');\nreturn [{ json: { mois: demande ?? $now.minus({ months: 1 }).toFormat('yyyy-MM') } }];"
+      }
+    },
+    {
+      "id": "facturesManquantes-3",
+      "name": "Préparer les brouillons",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM preparer_relances($1)",
+        "options": {
+          "queryReplacement": "={{ [$json.mois] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgFactures",
+          "name": "Base factures"
+        }
+      },
+      "alwaysOutputData": true
+    }
+  ],
+  "connections": {
+    "Le 5 du mois à 8 h": {
+      "main": [
+        [
+          {
+            "node": "Mois à contrôler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "À la demande": {
+      "main": [
+        [
+          {
+            "node": "Mois à contrôler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mois à contrôler": {
+      "main": [
+        [
+          {
+            "node": "Préparer les brouillons",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  }
+}
