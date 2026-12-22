@@ -1,0 +1,92 @@
+{
+  "facture-01-classique.pdf": {
+    "fournisseur": "Papeterie des Tilleuls",
+    "siren": "000000018",
+    "numero": "FA-2026-0113",
+    "date_facture": "2026-11-04",
+    "total_ht": 184.5,
+    "total_tva": 36.9,
+    "total_ttc": 221.4
+  },
+  "facture-02-lettre.pdf": {
+    "fournisseur": "Telecom Rivage",
+    "siren": "000000026",
+    "numero": "TR/11/88213",
+    "date_facture": "2026-11-02",
+    "total_ht": 49.9,
+    "total_tva": 9.98,
+    "total_ttc": 59.88
+  },
+  "facture-03-tableau.pdf": {
+    "fournisseur": "Bureaux du Canal",
+    "siren": "000000034",
+    "numero": "2026-L-311",
+    "date_facture": "2026-11-01",
+    "total_ht": 1250.0,
+    "total_tva": 250.0,
+    "total_ttc": 1500.0
+  },
+  "facture-04-lettre.pdf": {
+    "fournisseur": "Atelier Morvane",
+    "siren": "000000042",
+    "numero": "M-0452",
+    "date_facture": "2026-11-17",
+    "total_ht": 3480.0,
+    "total_tva": 696.0,
+    "total_ttc": 4176.0
+  },
+  "facture-05-tableau.pdf": {
+    "fournisseur": "Énergie Clairval",
+    "siren": "000000059",
+    "numero": "EC20261105-7",
+    "date_facture": "2026-11-05",
+    "total_ht": 312.47,
+    "total_tva": 62.49,
+    "total_ttc": 374.96
+  },
+  "facture-06-tableau.pdf": {
+    "fournisseur": "Papeterie des Tilleuls",
+    "siren": "000000018",
+    "numero": "FA-2026-0129",
+    "date_facture": "2026-11-26",
+    "total_ht": 62.15,
+    "total_tva": 12.43,
+    "total_ttc": 74.58
+  },
+  "facture-07-classique.pdf": {
+    "fournisseur": "Telecom Rivage",
+    "siren": "000000026",
+    "numero": "TR/12/90467",
+    "date_facture": "2026-12-02",
+    "total_ht": 49.9,
+    "total_tva": 9.98,
+    "total_ttc": 59.88
+  },
+  "facture-08-lettre.pdf": {
+    "fournisseur": "Bureaux du Canal",
+    "siren": "000000034",
+    "numero": "2026-L-342",
+    "date_facture": "2026-12-01",
+    "total_ht": 1250.0,
+    "total_tva": 250.0,
+    "total_ttc": 1500.0
+  },
+  "facture-09-tableau.pdf": {
+    "fournisseur": "Atelier Morvane",
+    "siren": "000000042",
+    "numero": "M-0466",
+    "date_facture": "2026-12-09",
+    "total_ht": 915.3,
+    "total_tva": 183.06,
+    "total_ttc": 1098.36
+  },
+  "facture-10-lettre.pdf": {
+    "fournisseur": "Énergie Clairval",
+    "siren": "000000059",
+    "numero": "EC20261205-7",
+    "date_facture": "2026-12-05",
+    "total_ht": 11298.06,
+    "total_tva": 2259.61,
+    "total_ttc": 13557.67
+  }
+}
